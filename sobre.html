@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre o Sistema - Sistema Acadêmico</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <style>
+        .sobre-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            max-width: 750px;
+            line-height: 1.6;
+            color: #334155;
+        }
+        .sobre-card h2 {
+            color: #0f172a;
+            margin-bottom: 1rem;
+        }
+        .sobre-card h3 {
+            color: #1e293b;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .sobre-card ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .sobre-card li {
+            margin-bottom: 0.4rem;
+        }
+        .tag-versao {
+            display: inline-block;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <h3>SysDev</h3>
+        </div>
+        <nav class="menu">
+            <a href="dashboard.html">Início</a>
+            <a href="cadastro.html">Cadastrar Aluno</a>
+            <a href="listagem.html">Listar Alunos</a>
+            <a href="sobre.html" class="ativo">Sobre o Sistema</a>
+        </nav>
+        <button id="btnSair" class="btn-sair">Sair</button>
+    </aside>
+
+    <main class="conteudo">
+        <header>
+            <h1>Sobre o Sistema</h1>
+            <span id="boasVindas">Olá, Usuário</span>
+        </header>
+
+        <section class="sobre-card">
+            <h2>SysDev - Sistema Acadêmico</h2>
+            <p>
+                O <strong>SysDev</strong> é uma aplicação web desenvolvida para facilitar o gerenciamento básico de registros acadêmicos, permitindo o controle rápido e intuitivo de alunos cadastrados.
+            </p>
+
+            <h3>Funcionalidades Principais</h3>
+            <ul>
+                <li><strong>Autenticação de Acesso:</strong> Controle de entrada para usuários autorizados.</li>
+                <li><strong>Dashboard Resumido:</strong> Visualização rápida do total de alunos registrados e status da base de dados.</li>
+                <li><strong>Cadastro de Alunos:</strong> Inclusão de novos estudantes com nome, matrícula, curso e e-mail.</li>
+                <li><strong>Listagem e Gerenciamento:</strong> Consulta em tabela e exclusão de registros cadastrados.</li>
+            </ul>
+
+            <h3>Tecnologias Utilizadas</h3>
+            <ul>
+                <li><strong>HTML5 & CSS3:</strong> Estruturação semântica e layout responsivo com barra lateral fixa.</li>
+                <li><strong>JavaScript (ES6+):</strong> Lógica de validação, manipulação do DOM e interatividade.</li>
+                <li><strong>LocalStorage:</strong> Armazenamento local diretamente no navegador, dispensando banco de dados externo.</li>
+            </ul>
+
+            <span class="tag-versao">Versão 1.0 • 2026</span>
+        </section>
+    </main>
+
+    <script>
+        const usuarioLogado = localStorage.getItem('usuarioLogado');
+        if (!usuarioLogado) window.location.href = 'index.html';
+        document.getElementById('boasVindas').textContent = `Olá, ${usuarioLogado}`;
+
+        document.getElementById('btnSair').addEventListener('click', function() {
+            localStorage.removeItem('usuarioLogado');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>
